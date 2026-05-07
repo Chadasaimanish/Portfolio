@@ -1,0 +1,292 @@
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --bg:#0d0f14;
+  --surface:#13161e;
+  --surface2:#1a1e28;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.13);
+  --text:#f0ede8;
+  --muted:#7a7f8e;
+  --accent:#5DCAA5;
+  --accent2:#1D9E75;
+  --accent-bg:rgba(93,202,165,0.1);
+  --purple:#AFA9EC;
+  --purple-bg:rgba(175,169,236,0.1);
+  --amber:#EF9F27;
+  --amber-bg:rgba(239,159,39,0.1);
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'Space Grotesk',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+nav{background:rgba(13,15,20,0.95);border-bottom:0.5px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:54px}
+.nav-logo{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:0.08em}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+.hero{padding:5rem 2rem 4rem;max-width:860px;margin:0 auto}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+h1.name{font-family:var(--font-display);font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.05;letter-spacing:-0.02em;margin-bottom:1rem;color:var(--text)}
+h1.name span{color:var(--accent);font-style:italic}
+.hero-role{font-family:var(--font-mono);font-size:13px;color:var(--purple);margin-bottom:1.25rem;letter-spacing:0.05em}
+.hero-bio{font-size:1rem;color:var(--muted);max-width:520px;line-height:1.85;margin-bottom:2.25rem}
+.contact-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--muted);background:var(--surface2);border:0.5px solid var(--border2);border-radius:20px;padding:5px 12px}
+.chip i{font-size:13px;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:0.6rem 1.25rem;border-radius:6px;font-size:12px;font-weight:600;font-family:var(--font-body);text-transform:uppercase;letter-spacing:0.06em;cursor:pointer;transition:all 0.2s;border:1px solid transparent;text-decoration:none}
+.btn-primary{background:var(--accent);color:#0d0f14}
+.btn-primary:hover{background:#4db896}
+.btn-ghost{background:transparent;border-color:var(--border2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+
+.stats{display:flex;gap:2rem;padding-top:2.5rem;border-top:0.5px solid var(--border);flex-wrap:wrap;margin-top:1rem}
+.stat-val{font-family:var(--font-display);font-size:2.2rem;color:var(--text)}
+.stat-lbl{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+
+section{max-width:860px;margin:0 auto;padding:3rem 2rem}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:2rem}
+.sec-num{font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:0.1em}
+.sec-title{font-family:var(--font-display);font-size:1.9rem;letter-spacing:-0.02em}
+.divider{max-width:860px;margin:0 auto;height:0.5px;background:var(--border)}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.skill-card{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:1.1rem 1.25rem;transition:border-color 0.2s}
+.skill-card:hover{border-color:var(--accent2)}
+.skill-lbl{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:3px 9px;border-radius:4px;background:var(--surface2);color:var(--muted);border:0.5px solid var(--border2);font-family:var(--font-mono)}
+.tag.hi{background:var(--accent-bg);color:var(--accent);border-color:transparent}
+.tag.pu{background:var(--purple-bg);color:var(--purple);border-color:transparent}
+
+.proj-grid{display:grid;gap:1rem}
+.proj-card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:1.5rem 1.6rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;transition:border-color 0.2s,transform 0.2s;cursor:pointer}
+.proj-card:hover{border-color:var(--accent);transform:translateX(4px)}
+.proj-type{font-family:var(--font-mono);font-size:10px;color:var(--purple);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.proj-title{font-family:var(--font-display);font-size:1.2rem;margin-bottom:6px;color:var(--text)}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:10px}
+.proj-arrow{font-size:20px;color:var(--border2);transition:color 0.2s;margin-top:4px}
+.proj-card:hover .proj-arrow{color:var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--amber-bg);color:var(--amber);border-radius:4px;padding:2px 9px;font-size:11px;font-family:var(--font-mono);margin-bottom:8px}
+
+.timeline{position:relative;padding-left:1.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--border2)}
+.tl-item{position:relative;padding-bottom:2rem}
+.tl-item::before{content:'';position:absolute;left:-1.5rem;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent);transform:translateX(-3px)}
+.tl-item:last-child{padding-bottom:0}
+.tl-period{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:0.05em;margin-bottom:3px}
+.tl-role{font-family:var(--font-display);font-size:1.1rem;color:var(--text);margin-bottom:2px}
+.tl-company{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px;font-family:var(--font-mono)}
+.tl-detail{font-size:13px;color:var(--muted);line-height:1.75}
+.tl-detail li{margin-bottom:4px}
+
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ach-card{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:1.25rem;display:flex;gap:12px;align-items:flex-start;transition:border-color 0.2s}
+.ach-card:hover{border-color:var(--purple)}
+.ach-icon{font-size:20px;color:var(--purple);flex-shrink:0;margin-top:2px}
+.ach-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
+.ach-sub{font-size:12px;color:var(--muted);font-family:var(--font-mono)}
+
+.cta{background:var(--surface);border:0.5px solid var(--border2);border-radius:16px;padding:3rem;text-align:center}
+.cta h2{font-family:var(--font-display);font-size:2rem;margin-bottom:0.6rem}
+.cta p{color:var(--muted);font-size:13px;margin-bottom:2rem}
+.cta-links{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hero,.proj-card,.skill-card,.ach-card{animation:fadeUp 0.5s ease both}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Portfolio of Sai Manish Chada, CS graduate and aspiring software/AI developer</h2>
+
+<nav>
+  <span class="nav-logo">saimanish.dev</span>
+  <ul class="nav-links">
+    <li><a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a></li>
+    <li><a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a></li>
+    <li><a onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Experience</a></li>
+    <li><a onclick="document.getElementById('achievements').scrollIntoView({behavior:'smooth'})">Achievements</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">CS Graduate · Hyderabad, India</div>
+  <h1 class="name">Sai Manish<br><span>Chada</span></h1>
+  <div class="hero-role">// Full Stack Developer &amp; AI Enthusiast</div>
+  <p class="hero-bio">Computer Science graduate passionate about building intelligent applications. From plant disease detection to AI-powered finance tools — I turn ideas into working software. Currently exploring the intersection of AI and full-stack development.</p>
+
+  <div class="contact-row">
+    <span class="chip"><i class="ti ti-mail" aria-hidden="true"></i>saimanishchada@gmail.com</span>
+    <span class="chip"><i class="ti ti-phone" aria-hidden="true"></i>+91 76598 76153</span>
+    <span class="chip"><i class="ti ti-map-pin" aria-hidden="true"></i>Hyderabad, Telangana</span>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn btn-primary" onclick="sendPrompt('Write a professional cover letter for Sai Manish Chada, a CS graduate from Hyderabad with skills in Python, Java, JavaScript, AI and full-stack development, applying for a software developer role')">Write cover letter ↗</a>
+    <a class="btn btn-ghost" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View projects</a>
+  </div>
+
+  <div class="stats">
+    <div><div class="stat-val">2</div><div class="stat-lbl">Internships</div></div>
+    <div><div class="stat-val">2</div><div class="stat-lbl">Projects built</div></div>
+    <div><div class="stat-val">1</div><div class="stat-lbl">Hackathon win</div></div>
+    <div><div class="stat-val">2026</div><div class="stat-lbl">Graduating</div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="sec-head"><span class="sec-num">01 /</span><h2 class="sec-title">Skills &amp; tools</h2></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-lbl">Languages</div>
+      <div class="tags">
+        <span class="tag hi">Python</span>
+        <span class="tag hi">Java</span>
+        <span class="tag hi">JavaScript</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lbl">Web</div>
+      <div class="tags">
+        <span class="tag hi">HTML</span>
+        <span class="tag hi">CSS</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lbl">AI / Data</div>
+      <div class="tags">
+        <span class="tag pu">Data Analytics</span>
+        <span class="tag pu">AI Systems</span>
+        <span class="tag pu">ML Testing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-lbl">Dev tools</div>
+      <div class="tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Windows</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects">
+  <div class="sec-head"><span class="sec-num">02 /</span><h2 class="sec-title">Projects</h2></div>
+  <div class="proj-grid">
+
+    <div class="proj-card" onclick="sendPrompt('Help me write a detailed technical case study for Farm Health, a plant disease detection system that detects diseases from leaf images using AI and backend image processing')">
+      <div>
+        <div class="proj-type">AI · Computer Vision</div>
+        <div class="badge"><i class="ti ti-leaf" aria-hidden="true"></i> Agriculture tech</div>
+        <div class="proj-title">Farm Health — Plant Disease Detection</div>
+        <div class="proj-desc">A system that identifies plant diseases from leaf images using AI-powered image analysis. Built the backend processing pipeline for image intake, prediction, and result delivery to help farmers detect crop issues early.</div>
+        <div class="tags">
+          <span class="tag hi">Python</span><span class="tag">Image Analysis</span><span class="tag">Backend</span><span class="tag pu">AI / ML</span>
+        </div>
+      </div>
+      <div class="proj-arrow">→</div>
+    </div>
+
+    <div class="proj-card" onclick="sendPrompt('Help me write a detailed technical case study for FinSavvy, an AI-powered financial tracking application with data visualizations and predictive analysis built using modern web technologies')">
+      <div>
+        <div class="proj-type">Full Stack · FinTech</div>
+        <div class="badge"><i class="ti ti-chart-line" aria-hidden="true"></i> AI-powered</div>
+        <div class="proj-title">FinSavvy — AI Financial Application</div>
+        <div class="proj-desc">A responsive personal finance tracker powered by AI and data visualizations. Features smart spending analysis, predictive insights, and an intuitive UI to help users make better financial decisions.</div>
+        <div class="tags">
+          <span class="tag hi">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag pu">AI</span><span class="tag">Data Viz</span>
+        </div>
+      </div>
+      <div class="proj-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="sec-head"><span class="sec-num">03 /</span><h2 class="sec-title">Experience</h2></div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-period">Jul 2025 – Sep 2025</div>
+      <div class="tl-role">AI Intern</div>
+      <div class="tl-company">EduSkills — Virtual</div>
+      <div class="tl-detail">
+        <ul style="list-style:none;padding:0">
+          <li>· Processed datasets and identified inconsistencies during model testing</li>
+          <li>· Evaluated AI system outputs and reported technical issues</li>
+          <li>· Documented workflows and troubleshooting notes for team reference</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-period">May 2025 – Jul 2025</div>
+      <div class="tl-role">Tech Lead Intern</div>
+      <div class="tl-company">Swecha Telangana — Hyderabad</div>
+      <div class="tl-detail">
+        <ul style="list-style:none;padding:0">
+          <li>· Led a team of 5, coordinating tasks and ensuring smooth workflow</li>
+          <li>· Debugged application issues and improved solution reliability</li>
+          <li>· Resolved technical issues related to development tools and system setup</li>
+          <li>· Maintained documentation and troubleshooting guides</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <div class="sec-head"><span class="sec-num">04 /</span><h2 class="sec-title">Achievements</h2></div>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <i class="ti ti-trophy ach-icon" aria-hidden="true"></i>
+      <div>
+        <div class="ach-title">NextInTech Hackathon — Winner</div>
+        <div class="ach-sub">GradRight · National level</div>
+      </div>
+    </div>
+    <div class="ach-card">
+      <i class="ti ti-certificate ach-icon" aria-hidden="true"></i>
+      <div>
+        <div class="ach-title">Data Analytics Certificate</div>
+        <div class="ach-sub">Infosys Foundation · Finishing School</div>
+      </div>
+    </div>
+    <div class="ach-card">
+      <i class="ti ti-code ach-icon" aria-hidden="true"></i>
+      <div>
+        <div class="ach-title">Full Stack Development Training</div>
+        <div class="ach-sub">CodeTantra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section style="padding-bottom:4rem">
+  <div class="cta">
+    <h2>Let's build something</h2>
+    <p>B.Tech CSE · Graduating 2026 · Open to internships &amp; full-time roles</p>
+    <div class="cta-links">
+      <a class="btn btn-primary" onclick="sendPrompt('Write a cold outreach LinkedIn message for Sai Manish Chada, a CS final year student from Hyderabad with Python, Java, AI and web development skills, reaching out to a recruiter at a tech company')">Message recruiter ↗</a>
+      <a class="btn btn-ghost" onclick="sendPrompt('What are the best entry-level software developer and AI engineer job roles Sai Manish Chada should apply for based on his skills in Python, Java, JavaScript, AI internship, and projects like plant disease detection and FinSavvy?')">Best roles for me ↗</a>
+    </div>
+  </div>
+</section>
